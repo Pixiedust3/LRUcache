@@ -1,3 +1,7 @@
+#include<list>
+#include<unordered_map>
+#include<utility>
+
 class LRUCache {
     int capacity_;
     std::list<std::pair<int, int>> cache;
@@ -16,6 +20,10 @@ public:
     }
 
     void put(int key, int value) {
+	if(capacity_<=0)
+	{
+		return;
+	}
         auto it = map.find(key);
 
         if(it!=map.end())
@@ -24,7 +32,7 @@ public:
             cache.splice(cache.begin(), cache, it->second);
             return ;
         }
-        if(cache.size()>=capacity_)
+        if(cache.size()>=static_cast<size_t>(capacity_))
         {
             auto last = cache.back();
             map.erase(last.first);
